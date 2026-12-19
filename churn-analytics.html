@@ -4,233 +4,218 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Customer Cohort Churn Analytics | Parisha Rahman</title>
-
-    <meta name="description"
-          content="Customer Cohort Churn Analytics project by Parisha Rahman using Python, Pandas and Power BI.">
+    <title>Customer Churn Analytics | Parisha Rahman</title>
 
     <style>
         * {
             box-sizing: border-box;
-            margin: 0;
-            padding: 0;
         }
 
         body {
-            font-family: Arial, Helvetica, sans-serif;
-            line-height: 1.7;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background: #f5f7fa;
             color: #1f2937;
-            background: #f8fafc;
+            line-height: 1.8;
         }
 
         header {
-            background: linear-gradient(135deg, #071a2f, #0f766e);
+            background: #0f172a;
             color: white;
-            padding: 70px 20px;
-        }
-
-        .header-container {
-            max-width: 1100px;
-            margin: auto;
-        }
-
-        .back-link {
-            display: inline-block;
-            color: #dbeafe;
-            text-decoration: none;
-            margin-bottom: 30px;
-            font-size: 15px;
-        }
-
-        .back-link:hover {
-            text-decoration: underline;
+            padding: 80px 20px;
+            text-align: center;
         }
 
         header h1 {
-            font-size: 48px;
-            line-height: 1.15;
-            margin-bottom: 18px;
+            font-size: 44px;
+            margin: 0 0 15px;
         }
 
         header p {
-            font-size: 20px;
-            color: #dbeafe;
-            max-width: 750px;
-        }
-
-        main {
-            max-width: 1100px;
-            margin: 0 auto;
-            padding: 60px 20px;
+            color: #cbd5e1;
+            font-size: 19px;
+            margin: 0;
         }
 
         section {
-            background: white;
-            padding: 40px;
-            margin-bottom: 30px;
-            border-radius: 14px;
-            box-shadow: 0 5px 20px rgba(15, 23, 42, 0.06);
+            max-width: 1000px;
+            margin: 45px auto;
+            padding: 0 20px;
         }
 
         h2 {
-            font-size: 30px;
             color: #0f172a;
-            margin-bottom: 22px;
+            margin-top: 50px;
+            margin-bottom: 20px;
+            font-size: 29px;
         }
 
         h3 {
-            font-size: 21px;
-            color: #0f766e;
-            margin-top: 28px;
-            margin-bottom: 10px;
+            color: #0f172a;
+            font-size: 22px;
+            margin-top: 30px;
         }
 
         p {
-            margin-bottom: 16px;
-        }
-
-        ul,
-        ol {
-            padding-left: 24px;
             margin-bottom: 18px;
         }
 
-        li {
-            margin-bottom: 8px;
+        .back {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .back:hover {
+            text-decoration: underline;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            margin: 20px 0;
+            border-radius: 14px;
+            box-shadow: 0 3px 14px rgba(0,0,0,0.07);
+        }
+
+        .intro {
+            font-size: 18px;
         }
 
         .metrics {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
-            gap: 18px;
-            margin-top: 30px;
+            gap: 15px;
+            margin: 25px 0;
         }
 
         .metric {
-            background: #f1f5f9;
-            border-radius: 12px;
-            padding: 24px;
+            background: white;
+            padding: 24px 18px;
             text-align: center;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.07);
         }
 
-        .metric-number {
+        .metric strong {
             display: block;
             font-size: 30px;
-            font-weight: bold;
-            color: #0f766e;
-            margin-bottom: 6px;
+            color: #2563eb;
+            margin-bottom: 5px;
         }
 
-        .metric-label {
+        .metric span {
             font-size: 14px;
-            color: #475569;
+            color: #64748b;
         }
 
         .workflow {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 18px;
-            margin-top: 25px;
+            gap: 12px;
+            margin: 25px 0;
         }
 
-        .workflow-box {
+        .workflow div {
             background: #f8fafc;
-            border-left: 4px solid #0f766e;
-            padding: 20px;
+            padding: 17px;
+            text-align: center;
             border-radius: 8px;
+            font-size: 14px;
+            font-weight: bold;
         }
 
         .finding {
             background: #f8fafc;
-            padding: 24px;
-            border-radius: 10px;
-            margin: 18px 0;
-            border-left: 4px solid #0f766e;
+            padding: 22px;
+            margin: 16px 0;
+            border-left: 4px solid #2563eb;
+            border-radius: 6px;
         }
 
         .finding strong {
             color: #0f172a;
         }
 
-        .dashboard-container {
-            margin-top: 30px;
-            text-align: center;
+        .dashboard {
+            background: white;
+            padding: 22px;
+            margin: 20px 0;
+            border-radius: 14px;
+            box-shadow: 0 3px 14px rgba(0,0,0,0.07);
         }
 
-        .dashboard-container img {
+        .dashboard img {
             display: block;
             width: 100%;
-            max-width: 100%;
             height: auto;
-            border-radius: 12px;
+            border-radius: 8px;
             border: 1px solid #e2e8f0;
-            box-shadow: 0 8px 25px rgba(15, 23, 42, 0.10);
-        }
-
-        .dashboard-caption {
-            margin-top: 12px;
-            color: #64748b;
-            font-size: 14px;
-        }
-
-        .tools {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
             margin-top: 20px;
         }
 
-        .tool {
+        .tools span {
+            display: inline-block;
             background: #e2e8f0;
-            color: #0f172a;
-            padding: 8px 14px;
+            padding: 7px 13px;
+            margin: 5px;
             border-radius: 20px;
             font-size: 14px;
-            font-weight: 600;
-        }
-
-        .button-container {
-            margin-top: 28px;
         }
 
         .button {
             display: inline-block;
-            background: #0f766e;
+            background: #2563eb;
             color: white;
-            text-decoration: none;
-            padding: 13px 22px;
+            padding: 13px 21px;
             border-radius: 8px;
+            text-decoration: none;
             font-weight: bold;
-            transition: 0.2s ease;
+            margin-top: 8px;
         }
 
         .button:hover {
-            background: #115e59;
-            transform: translateY(-1px);
+            background: #1d4ed8;
         }
 
-        .secondary-button {
-            background: #0f172a;
-            margin-left: 10px;
+        blockquote {
+            margin: 25px 0;
+            padding: 20px 25px;
+            background: #f8fafc;
+            border-left: 4px solid #2563eb;
+            font-size: 18px;
+            font-style: italic;
+            color: #334155;
         }
 
-        .secondary-button:hover {
-            background: #1e293b;
+        ul {
+            padding-left: 25px;
+        }
+
+        li {
+            margin-bottom: 10px;
+        }
+
+        .highlight {
+            font-size: 19px;
+            font-weight: 500;
         }
 
         footer {
-            background: #071a2f;
+            background: #0f172a;
             color: #cbd5e1;
             text-align: center;
-            padding: 30px 20px;
-            margin-top: 20px;
+            padding: 30px;
+            margin-top: 70px;
         }
 
-        @media (max-width: 850px) {
-            header h1 {
-                font-size: 38px;
-            }
+        footer p {
+            margin: 0;
+        }
 
+        @media (max-width: 800px) {
             .metrics {
                 grid-template-columns: repeat(2, 1fr);
             }
@@ -242,7 +227,7 @@
 
         @media (max-width: 600px) {
             header {
-                padding: 50px 20px;
+                padding: 60px 20px;
             }
 
             header h1 {
@@ -253,26 +238,16 @@
                 font-size: 17px;
             }
 
-            section {
-                padding: 25px;
-            }
-
-            h2 {
-                font-size: 25px;
-            }
-
             .metrics {
                 grid-template-columns: 1fr;
             }
 
-            .button {
-                display: block;
-                text-align: center;
-                margin: 10px 0;
+            .card {
+                padding: 22px;
             }
 
-            .secondary-button {
-                margin-left: 0;
+            h2 {
+                font-size: 25px;
             }
         }
     </style>
@@ -281,431 +256,639 @@
 <body>
 
 <header>
-    <div class="header-container">
-
-        <a href="index.html" class="back-link">
-            ← Back to Portfolio
-        </a>
-
-        <h1>Customer Cohort Churn Analytics</h1>
-
-        <p>
-            Understanding customer retention patterns using
-            Python, Pandas &amp; Power BI
-        </p>
-
-    </div>
+    <h1>Customer Cohort Churn Analytics</h1>
+    <p>Understanding customer retention patterns using Python, Pandas & Power BI</p>
 </header>
 
+<section>
 
-<main>
+    <a class="back" href="index.html">← Back to Portfolio</a>
 
-    <!-- PROJECT OVERVIEW -->
-    <section>
+    <!-- INTRODUCTION -->
 
-        <h2>Project Overview</h2>
-
+    <div class="card intro">
         <p>
-            Customer churn is an important business problem because
-            losing existing customers can affect revenue and long-term
-            growth.
+            Customer churn is more than a percentage on a dashboard.
         </p>
 
         <p>
-            In this project, I analysed a telecommunications customer
-            dataset to identify customer segments associated with
-            higher churn and explore potential retention opportunities.
+            For a business, a customer leaving can mean lost revenue, a missed
+            opportunity to build a long-term relationship, and potentially
+            higher costs to replace that customer.
         </p>
 
-        <div class="metrics">
+        <p>
+            That made customer churn an interesting problem to explore.
+        </p>
 
-            <div class="metric">
-                <span class="metric-number">26.54%</span>
-                <span class="metric-label">Overall Churn</span>
-            </div>
+        <p>
+            For this project, I worked with a telecommunications customer
+            dataset containing <strong>7,043 customers across 21 variables</strong>.
+            I wanted to move beyond simply calculating the overall churn rate
+            and understand whether different customer groups showed noticeably
+            different churn patterns.
+        </p>
 
-            <div class="metric">
-                <span class="metric-number">47.44%</span>
-                <span class="metric-label">0–12 Month Churn</span>
-            </div>
-
-            <div class="metric">
-                <span class="metric-number">42.71%</span>
-                <span class="metric-label">Month-to-Month Churn</span>
-            </div>
-
-            <div class="metric">
-                <span class="metric-number">2.83%</span>
-                <span class="metric-label">Two-Year Contract Churn</span>
-            </div>
-
-        </div>
-
-    </section>
-
+        <p>
+            Using <strong>Python, Pandas and Power BI</strong>, I explored
+            customer tenure, contract type, payment method, technical support
+            and other customer characteristics to identify patterns that could
+            be relevant to customer retention.
+        </p>
+    </div>
 
     <!-- BUSINESS QUESTIONS -->
-    <section>
 
-        <h2>Business Questions</h2>
+    <h2>The Questions I Wanted to Answer</h2>
 
+    <div class="card">
         <p>
-            The analysis focused on the following questions:
-        </p>
-
-        <ol>
-            <li>What is the overall customer churn rate?</li>
-            <li>Does customer tenure relate to churn?</li>
-            <li>How does churn differ by contract type?</li>
-            <li>Which payment methods are associated with higher churn?</li>
-            <li>Are there particular service combinations associated with higher churn?</li>
-            <li>What could these patterns mean for customer retention?</li>
-        </ol>
-
-    </section>
-
-
-    <!-- DATASET -->
-    <section>
-
-        <h2>Dataset</h2>
-
-        <p>
-            The dataset contains customer-level information covering
-            demographics, services, contracts, billing and churn.
+            I started the analysis with a few simple business questions:
         </p>
 
         <ul>
-            <li><strong>7,043 customer records</strong></li>
-            <li><strong>21 columns</strong></li>
-            <li>Customer demographic information</li>
-            <li>Services and subscription information</li>
-            <li>Contract details</li>
-            <li>Payment methods</li>
-            <li>Billing information</li>
-            <li>Customer tenure</li>
-            <li>Churn indicator</li>
+            <li>What percentage of customers are churning?</li>
+            <li>Does customer tenure appear to be related to churn?</li>
+            <li>Are customers on different contract types behaving differently?</li>
+            <li>Which payment methods show higher churn?</li>
+            <li>Are service and support characteristics associated with different churn levels?</li>
+            <li>What could these patterns mean from a business perspective?</li>
         </ul>
 
-    </section>
+        <p>
+            The objective was not to prove why customers leave, but to identify
+            <strong>patterns worth investigating further.</strong>
+        </p>
+    </div>
 
+    <!-- DATASET -->
 
-    <!-- ANALYSIS -->
-    <section>
+    <h2>The Dataset</h2>
 
-        <h2>How I Analysed the Data</h2>
+    <div class="card">
+        <p>
+            The dataset contains information about
+            <strong>7,043 telecommunications customers</strong> and includes
+            21 variables covering areas such as:
+        </p>
+
+        <ul>
+            <li>Customer demographics</li>
+            <li>Services and subscriptions</li>
+            <li>Contract type</li>
+            <li>Payment method</li>
+            <li>Monthly charges</li>
+            <li>Customer tenure</li>
+            <li>Churn status</li>
+        </ul>
 
         <p>
-            I used Python and Pandas for data preparation and
-            exploratory analysis, followed by Power BI for
-            visualization and business-focused reporting.
+            Each row represents an individual customer.
+        </p>
+
+        <p>
+            This gave me several different ways to segment the customer base
+            and compare churn across groups.
+        </p>
+    </div>
+
+    <!-- ANALYSIS -->
+
+    <h2>My Analysis Approach</h2>
+
+    <div class="card">
+
+        <p>
+            I used a simple analytics workflow:
         </p>
 
         <div class="workflow">
-
-            <div class="workflow-box">
-                <h3>1. Data Preparation</h3>
-                <p>
-                    Reviewed the dataset structure, data types,
-                    missing values and relevant variables.
-                </p>
-            </div>
-
-            <div class="workflow-box">
-                <h3>2. Exploratory Analysis</h3>
-                <p>
-                    Calculated and compared churn rates across
-                    different customer segments.
-                </p>
-            </div>
-
-            <div class="workflow-box">
-                <h3>3. Visualization</h3>
-                <p>
-                    Presented the main patterns through a
-                    Power BI dashboard.
-                </p>
-            </div>
-
+            <div>Raw Data</div>
+            <div>Data Preparation</div>
+            <div>Exploratory Analysis</div>
+            <div>Customer Segmentation</div>
+            <div>Visualization</div>
+            <div>Business Insights</div>
         </div>
 
-    </section>
-
-
-    <!-- KEY FINDINGS -->
-    <section>
-
-        <h2>Key Findings</h2>
-
-        <div class="finding">
-
-            <h3>Newer Customers Show Higher Churn</h3>
-
-            <p>
-                Customers in the <strong>0–12 month tenure group</strong>
-                had the highest churn rate at
-                <strong>47.44%</strong>.
-            </p>
-
-            <p>
-                This suggests that the early stage of the customer
-                relationship may be an important period for retention
-                efforts.
-            </p>
-
-        </div>
-
-
-        <div class="finding">
-
-            <h3>Contract Type Shows a Major Difference</h3>
-
-            <p>
-                Month-to-month customers showed
-                <strong>42.71%</strong> churn, compared with only
-                <strong>2.83%</strong> among customers on two-year
-                contracts.
-            </p>
-
-            <p>
-                This highlights a strong relationship between contract
-                structure and observed churn.
-            </p>
-
-        </div>
-
-
-        <div class="finding">
-
-            <h3>Tech Support and Fiber Optic Customers</h3>
-
-            <p>
-                Among Fiber Optic customers, those without Tech Support
-                showed <strong>49.37%</strong> churn.
-            </p>
-
-            <p>
-                This suggests that customer support and service experience
-                may be relevant factors to investigate further.
-            </p>
-
-        </div>
-
-
-        <div class="finding">
-
-            <h3>Payment Method</h3>
-
-            <p>
-                Electronic check customers had the highest churn among
-                the payment methods analysed.
-            </p>
-
-        </div>
-
-    </section>
-
-
-    <!-- POWER BI DASHBOARD -->
-    <section>
-
-        <h2>Power BI Dashboard</h2>
+        <h3>1. Data Preparation</h3>
 
         <p>
-            The Power BI dashboard brings the main findings together
-            and provides a visual overview of customer churn patterns.
+            I first reviewed the structure of the dataset, checked the
+            variables and prepared the data for analysis.
         </p>
 
         <p>
-            The dashboard includes:
+            Using Python and Pandas, I worked with the relevant customer and
+            churn fields and calculated the metrics needed for the analysis.
+        </p>
+
+        <h3>2. Exploratory Analysis</h3>
+
+        <p>
+            Rather than looking only at the overall churn number, I compared
+            churn rates across different customer segments.
+        </p>
+
+        <p>I focused particularly on:</p>
+
+        <ul>
+            <li>Tenure</li>
+            <li>Contract type</li>
+            <li>Payment method</li>
+            <li>Technical support</li>
+            <li>Monthly charges</li>
+            <li>Customer service characteristics</li>
+        </ul>
+
+        <p>
+            This helped reveal differences that would have been hidden behind
+            the overall churn rate.
+        </p>
+
+        <h3>3. Visualization</h3>
+
+        <p>
+            After exploring the data in Python, I used Power BI to bring the
+            main findings together into an interactive dashboard.
+        </p>
+
+        <p>
+            The goal was to make the patterns easier to interpret from a
+            business perspective.
+        </p>
+
+    </div>
+
+    <!-- KEY FINDINGS -->
+
+    <h2>What I Found</h2>
+
+    <div class="metrics">
+
+        <div class="metric">
+            <strong>26.54%</strong>
+            <span>Overall Churn Rate</span>
+        </div>
+
+        <div class="metric">
+            <strong>47.44%</strong>
+            <span>0–12 Month Churn</span>
+        </div>
+
+        <div class="metric">
+            <strong>42.71%</strong>
+            <span>Month-to-Month Churn</span>
+        </div>
+
+        <div class="metric">
+            <strong>2.83%</strong>
+            <span>Two-Year Contract Churn</span>
+        </div>
+
+    </div>
+
+    <h3>1. Overall Churn Was 26.54%</h3>
+
+    <div class="card">
+
+        <p>
+            The first metric established the overall picture.
+        </p>
+
+        <p class="highlight">
+            <strong>26.54% of customers had churned.</strong>
+        </p>
+
+        <p>
+            While this provides a useful baseline, it doesn't tell us which
+            customers are contributing most to that churn.
+        </p>
+
+        <p>
+            So I looked deeper into the customer segments.
+        </p>
+
+    </div>
+
+    <h3>2. Newer Customers Showed the Highest Churn</h3>
+
+    <div class="card">
+
+        <p>
+            One of the clearest patterns appeared when customers were grouped
+            by tenure.
+        </p>
+
+        <p class="highlight">
+            Customers in the <strong>0–12 month tenure group had a churn rate
+            of 47.44%</strong>.
+        </p>
+
+        <p>
+            That is substantially higher than the overall churn rate.
+        </p>
+
+        <p>
+            This made the early customer lifecycle particularly interesting.
+        </p>
+
+        <p>
+            From a business perspective, this could suggest that the first
+            several months of the customer relationship deserve closer
+            attention. Onboarding, service experience, expectations and early
+            engagement could all be areas worth investigating.
+        </p>
+
+        <p>
+            The data alone cannot tell us which of these factors is responsible,
+            but it highlights an important segment for further analysis.
+        </p>
+
+    </div>
+
+    <h3>3. Contract Type Showed a Major Difference</h3>
+
+    <div class="card">
+
+        <p>
+            Contract type produced one of the strongest differences in the
+            analysis.
+        </p>
+
+        <p class="highlight">
+            Customers on <strong>month-to-month contracts had a churn rate of
+            42.71%</strong>.
+        </p>
+
+        <p>
+            By comparison, customers on <strong>two-year contracts had a churn
+            rate of only 2.83%</strong>.
+        </p>
+
+        <p>
+            That is a substantial difference.
+        </p>
+
+        <p>
+            It suggests that contract structure is strongly associated with
+            observed churn in this dataset.
+        </p>
+
+        <p>
+            However, this should not automatically be interpreted as contract
+            length causing lower churn. Customers who choose longer contracts
+            may already differ from month-to-month customers in other ways.
+        </p>
+
+        <p>
+            That distinction is important when interpreting observational data.
+        </p>
+
+    </div>
+
+    <h3>4. Tech Support Revealed Another Interesting Pattern</h3>
+
+    <div class="card">
+
+        <p>
+            Another notable finding appeared when looking at Fiber Optic
+            customers and technical support.
+        </p>
+
+        <p class="highlight">
+            Among Fiber Optic customers, those
+            <strong>without Tech Support showed a 49.37% churn rate.</strong>
+        </p>
+
+        <p>
+            This raised an interesting business question:
+        </p>
+
+        <blockquote>
+            Could better technical support or service experience help improve
+            retention among customers using more complex services?
+        </blockquote>
+
+        <p>
+            The analysis cannot answer that question on its own, but it
+            identifies a segment that could be investigated further.
+        </p>
+
+    </div>
+
+    <h3>5. Payment Method Was Also Associated With Different Churn Levels</h3>
+
+    <div class="card">
+
+        <p>
+            Payment method showed noticeable differences in churn as well.
+        </p>
+
+        <p class="highlight">
+            <strong>Electronic check customers had the highest churn among the
+            payment methods analysed.</strong>
+        </p>
+
+        <p>
+            This does not necessarily mean that the payment method itself
+            causes customers to leave.
+        </p>
+
+        <p>
+            Instead, it could be a signal that customers using this payment
+            method have other characteristics that make them more likely to
+            churn.
+        </p>
+
+        <p>
+            This is another example of why segmentation is useful: a simple
+            category can reveal a group worth investigating.
+        </p>
+
+    </div>
+
+    <!-- SYNTHESIS -->
+
+    <h2>Bringing the Findings Together</h2>
+
+    <div class="card">
+
+        <p>
+            The most interesting part of the project was seeing how the
+            different findings connected.
+        </p>
+
+        <p>
+            The overall churn rate of <strong>26.54%</strong> tells us that
+            churn is a meaningful part of the customer base.
+        </p>
+
+        <p>
+            But the segmented analysis tells a much more useful story.
+        </p>
+
+        <div class="finding">
+            <strong>Newer customers → 47.44%</strong>
+        </div>
+
+        <div class="finding">
+            <strong>Month-to-month customers → 42.71%</strong>
+        </div>
+
+        <div class="finding">
+            <strong>Fiber Optic + No Tech Support → 49.37%</strong>
+        </div>
+
+        <div class="finding">
+            <strong>Two-year contracts → 2.83%</strong>
+        </div>
+
+        <p>
+            This shows why looking at an overall KPI alone can be misleading.
+        </p>
+
+        <p class="highlight">
+            A business may know that its churn rate is 26.54%, but the more
+            important question is:
+        </p>
+
+        <blockquote>
+            <strong>Who is contributing to that churn?</strong>
+        </blockquote>
+
+    </div>
+
+    <!-- BUSINESS IMPLICATIONS -->
+
+    <h2>What These Patterns Could Mean for the Business</h2>
+
+    <div class="card">
+
+        <h3>Focus on the early customer journey</h3>
+
+        <p>
+            Since customers in their first 12 months showed the highest churn,
+            businesses could examine onboarding, early engagement and the
+            initial service experience more closely.
+        </p>
+
+        <h3>Understand month-to-month customers</h3>
+
+        <p>
+            The large difference between month-to-month and longer-term
+            contracts suggests that month-to-month customers may be an
+            important retention segment.
+        </p>
+
+        <p>
+            Rather than simply encouraging longer contracts, businesses could
+            investigate what prevents these customers from committing for
+            longer periods.
+        </p>
+
+        <h3>Investigate service and support experience</h3>
+
+        <p>
+            The high churn observed among Fiber Optic customers without Tech
+            Support suggests that technical support could be worth examining
+            as part of the broader customer experience.
+        </p>
+
+        <h3>Use segmentation for retention</h3>
+
+        <p>
+            Instead of treating every customer the same, businesses could use
+            customer characteristics to identify segments that may require
+            additional attention.
+        </p>
+
+        <p>
+            These are <strong>potential business actions</strong>, not
+            conclusions proven by the dataset.
+        </p>
+
+    </div>
+
+    <!-- DASHBOARD -->
+
+    <h2>The Power BI Dashboard</h2>
+
+    <div class="dashboard">
+
+        <p>
+            After exploring the data in Python, I created a Power BI dashboard
+            to bring the key findings together.
+        </p>
+
+        <p>
+            The dashboard provides an overview of:
         </p>
 
         <ul>
-            <li>Overall customer churn</li>
+            <li>Total customers</li>
+            <li>Churned customers</li>
+            <li>Overall churn rate</li>
             <li>Average monthly charges</li>
             <li>Average customer tenure</li>
             <li>Churn by tenure cohort</li>
             <li>Churn by payment method</li>
-            <li>Churn by Tech Support</li>
+            <li>Churn by technical support</li>
             <li>Churn by contract type</li>
             <li>Churn by monthly charge band</li>
         </ul>
 
-        <div class="dashboard-container">
-
-            <img
-                src="https://raw.githubusercontent.com/rahmanparisha775-lang/Customer_Cohort_Churn_Analytics/main/customer-churn-dashboard.png"
-                alt="Customer Cohort and Churn Analytics Power BI Dashboard"
-            >
-
-            <p class="dashboard-caption">
-                Customer Cohort &amp; Churn Analytics — Power BI Dashboard
-            </p>
-
-        </div>
-
-    </section>
-
-
-    <!-- WHAT THE PATTERNS SUGGEST -->
-    <section>
-
-        <h2>What the Patterns Suggest</h2>
-
         <p>
-            The analysis suggests that churn is not evenly distributed
-            across customers.
+            The dashboard makes it easier to move from individual calculations
+            to a broader view of the customer base.
         </p>
 
         <p>
-            Newer customers and month-to-month customers showed
-            substantially higher churn than longer-tenure and
-            longer-contract customers.
+            It also provides a more practical way to communicate the findings
+            to someone who may not have worked directly with the underlying
+            Python analysis.
         </p>
 
-        <p>
-            The patterns also suggest that customer support and service
-            characteristics may be useful areas for further investigation.
-        </p>
+        <img
+            src="https://raw.githubusercontent.com/rahmanparisha775-lang/Customer_Cohort_Churn_Analytics/main/customer-churn-dashboard.png"
+            alt="Customer Cohort and Churn Analytics Power BI Dashboard"
+        >
 
-        <p>
-            These findings should be treated as exploratory patterns
-            rather than proof of causation.
-        </p>
-
-    </section>
-
-
-    <!-- BUSINESS RECOMMENDATIONS -->
-    <section>
-
-        <h2>Business Recommendations</h2>
-
-        <p>
-            Based on the observed patterns, potential areas for further
-            business investigation include:
-        </p>
-
-        <ul>
-            <li>
-                Strengthening early-stage customer engagement
-            </li>
-
-            <li>
-                Understanding why month-to-month customers leave
-            </li>
-
-            <li>
-                Developing targeted retention strategies for
-                high-risk customer segments
-            </li>
-
-            <li>
-                Investigating the role of technical support in
-                customer retention
-            </li>
-
-            <li>
-                Using customer characteristics to prioritize
-                retention efforts
-            </li>
-        </ul>
-
-    </section>
-
+    </div>
 
     <!-- LEARNING -->
-    <section>
 
-        <h2>What I Learned</h2>
+    <h2>What I Learned From the Project</h2>
+
+    <div class="card">
 
         <p>
-            This project helped me practise the complete analytics
-            workflow, from data preparation and exploratory analysis
-            to visualization and business interpretation.
+            This project helped me practice more than just Python or Power BI.
         </p>
 
         <p>
-            It also reinforced an important principle of business analytics:
+            From a technical perspective, I worked through the process of
+            preparing data, calculating churn metrics, segmenting customers
+            and visualizing the results.
         </p>
 
-        <div class="finding">
+        <p>
+            But the bigger lesson was about <strong>how to think about data
+            from a business perspective.</strong>
+        </p>
 
-            <p>
-                <strong>
-                    The goal is not only to calculate metrics,
-                    but to understand what the patterns could mean
-                    for the business.
-                </strong>
-            </p>
+        <p>
+            A dataset can contain thousands of rows and dozens of variables,
+            but the real value comes from asking the right questions and
+            identifying patterns that could support better decisions.
+        </p>
 
-        </div>
+        <blockquote>
+            The goal of business analytics is not only to calculate what
+            happened, but to understand what the patterns could mean.
+        </blockquote>
 
-    </section>
-
+    </div>
 
     <!-- TOOLS -->
-    <section>
 
-        <h2>Tools Used</h2>
+    <h2>Tools Used</h2>
 
-        <div class="tools">
+    <div class="card tools">
 
-            <span class="tool">Python</span>
-            <span class="tool">Pandas</span>
-            <span class="tool">Jupyter Notebook</span>
-            <span class="tool">Power BI</span>
-            <span class="tool">Data Visualization</span>
-            <span class="tool">Exploratory Data Analysis</span>
-            <span class="tool">Business Analytics</span>
+        <span>Python</span>
+        <span>Pandas</span>
+        <span>Jupyter Notebook</span>
+        <span>Power BI</span>
+        <span>Data Visualization</span>
+        <span>Exploratory Data Analysis</span>
+        <span>Business Analytics</span>
 
-        </div>
+    </div>
 
-    </section>
+    <!-- RESOURCES -->
 
+    <h2>Project Resources</h2>
 
-    <!-- PROJECT RESOURCES -->
-    <section>
-
-        <h2>Project Resources</h2>
+    <div class="card">
 
         <p>
-            The complete project files, Python notebook, Power BI
-            dashboard and supporting materials are available in
-            the dedicated GitHub repository.
+            The complete Python analysis, project files, Power BI dashboard
+            and supporting documentation are available in the dedicated
+            GitHub repository.
         </p>
 
-        <div class="button-container">
+        <a
+            class="button"
+            href="https://github.com/rahmanparisha775-lang/Customer_Cohort_Churn_Analytics"
+            target="_blank"
+            rel="noopener noreferrer"
+        >
+            View Project Code on GitHub →
+        </a>
 
-            <a
-                href="https://github.com/rahmanparisha775-lang/Customer_Cohort_Churn_Analytics"
-                class="button"
-                target="_blank"
-                rel="noopener noreferrer"
-            >
-                View Project Code on GitHub →
-            </a>
+    </div>
 
-            <a
-                href="index.html"
-                class="button secondary-button"
-            >
-                Back to Portfolio
-            </a>
+    <!-- FINAL THOUGHTS -->
 
-        </div>
+    <h2>Final Thoughts</h2>
 
-    </section>
+    <div class="card">
 
-</main>
+        <p>
+            This project started with a simple question:
+        </p>
 
+        <blockquote>
+            <strong>What can customer data tell us about why customers leave?</strong>
+        </blockquote>
+
+        <p>
+            The analysis showed that churn was not evenly distributed across
+            the customer base.
+        </p>
+
+        <p>
+            Newer customers, month-to-month customers and certain service
+            segments showed noticeably higher churn than other groups.
+        </p>
+
+        <p>
+            More importantly, these patterns created new questions.
+        </p>
+
+        <p>
+            Why do newer customers leave?
+        </p>
+
+        <p>
+            What makes month-to-month customers more likely to churn?
+        </p>
+
+        <p>
+            Could better support improve retention for certain service users?
+        </p>
+
+        <p>
+            Those questions are where further analysis could begin.
+        </p>
+
+        <p>
+            For me, that is what makes data analytics interesting — the
+            analysis does not always give you the final answer.
+        </p>
+
+        <p class="highlight">
+            Sometimes, its most valuable contribution is showing you
+            <strong>which questions are worth asking next.</strong>
+        </p>
+
+    </div>
+
+</section>
 
 <footer>
-
-    <p>
-        © 2026 Parisha Rahman
-    </p>
-
+    <p>© 2026 Parisha Rahman</p>
 </footer>
 
 </body>
