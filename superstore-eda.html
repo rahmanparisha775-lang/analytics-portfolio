@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Superstore Retail Sales EDA | Parisha Rahman</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            margin: 0;
+            background: #f8fafc;
+            color: #1f2937;
+            line-height: 1.7;
+        }
+
+        /* NAVIGATION */
+
+        nav {
+            background: #0f172a;
+            color: white;
+            padding: 18px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 28px;
+            margin: 0;
+            padding: 0;
+        }
+
+        nav ul li a {
+            color: #e2e8f0;
+            text-decoration: none;
+            font-size: 0.95rem;
+        }
+
+        nav ul li a:hover {
+            color: #5eead4;
+        }
+
+        /* HERO */
+
+        .hero {
+            background: linear-gradient(135deg, #0f172a, #134e4a);
+            color: white;
+            padding: 75px 20px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            margin: 0 0 12px;
+        }
+
+        .hero p {
+            color: #cbd5e1;
+            font-size: 19px;
+            margin: 0;
+        }
+
+        /* MAIN */
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+            padding: 60px 20px;
+        }
+
+        .back-link {
+            color: #0f766e;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .section {
+            margin-top: 55px;
+        }
+
+        .section h2 {
+            color: #0f172a;
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+
+        .section p {
+            color: #475569;
+        }
+
+        /* CARDS */
+
+        .card {
+            background: white;
+            padding: 28px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(15, 23, 42, 0.07);
+            margin-top: 20px;
+        }
+
+        /* QUESTIONS */
+
+        .questions ul {
+            margin: 0;
+            padding-left: 20px;
+        }
+
+        .questions li {
+            margin-bottom: 10px;
+        }
+
+        /* METRICS */
+
+        .metrics {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin-top: 25px;
+        }
+
+        .metric {
+            background: white;
+            padding: 25px 15px;
+            text-align: center;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(15, 23, 42, 0.07);
+        }
+
+        .metric strong {
+            display: block;
+            font-size: 27px;
+            color: #0f766e;
+            margin-bottom: 5px;
+        }
+
+        .metric span {
+            font-size: 14px;
+            color: #64748b;
+        }
+
+        /* FINDINGS */
+
+        .finding {
+            background: white;
+            padding: 25px;
+            margin: 18px 0;
+            border-left: 4px solid #14b8a6;
+            border-radius: 8px;
+            box-shadow: 0 3px 14px rgba(15, 23, 42, 0.05);
+        }
+
+        .finding h3 {
+            margin-top: 0;
+            color: #0f172a;
+        }
+
+        .finding strong {
+            color: #0f766e;
+        }
+
+        /* WORKFLOW */
+
+        .workflow {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            margin-top: 25px;
+        }
+
+        .workflow div {
+            background: #f1f5f9;
+            padding: 18px;
+            text-align: center;
+            border-radius: 8px;
+            font-weight: 600;
+            color: #334155;
+        }
+
+        /* TOOLS */
+
+        .tools {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .tool {
+            background: #e2e8f0;
+            color: #0f172a;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        /* RESOURCES */
+
+        .resources {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+            margin-top: 25px;
+        }
+
+        .resource-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(15, 23, 42, 0.07);
+        }
+
+        .resource-card h3 {
+            margin-top: 0;
+            color: #0f172a;
+        }
+
+        .resource-card p {
+            color: #64748b;
+        }
+
+        .resource-button {
+            display: inline-block;
+            margin-top: 8px;
+            background: #14b8a6;
+            color: white;
+            padding: 10px 16px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .resource-button:hover {
+            background: #0f766e;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #0f172a;
+            color: #cbd5e1;
+            text-align: center;
+            padding: 25px;
+            margin-top: 60px;
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 700px) {
+
+            nav {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            nav ul {
+                gap: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .metrics {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .workflow {
+                grid-template-columns: 1fr;
+            }
+
+            .resources {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+
+<!-- NAVIGATION -->
+
+<nav>
+
+    <div class="logo">
+        Parisha Rahman
+    </div>
+
+    <ul>
+
+        <li>
+            <a href="./index.html">
+                Portfolio
+            </a>
+        </li>
+
+        <li>
+            <a href="./index.html#projects">
+                Projects
+            </a>
+        </li>
+
+        <li>
+            <a href="./index.html#blog">
+                Blog
+            </a>
+        </li>
+
+    </ul>
+
+</nav>
+
+
+
+<!-- HERO -->
+
+<header class="hero">
+
+    <h1>
+        Superstore Retail Sales EDA
+    </h1>
+
+    <p>
+        Exploring retail sales, profitability, customers and discount patterns using Python
+    </p>
+
+</header>
+
+
+
+<!-- MAIN -->
+
+<main class="container">
+
+
+    <a
+        href="./index.html"
+        class="back-link"
+    >
+        ← Back to Portfolio
+    </a>
+
+
+
+    <!-- PROJECT OVERVIEW -->
+
+    <section class="section">
+
+        <h2>
+            Project Overview
+        </h2>
+
+        <p>
+            This project focuses on Exploratory Data Analysis (EDA) of
+            the Superstore retail sales dataset. The goal was to explore
+            the structure of the data, identify patterns and trends, and
+            understand what the numbers could reveal about retail
+            performance.
+        </p>
+
+        <p>
+            Using Python, Pandas, Seaborn and Matplotlib, I analysed
+            sales trends, product categories, customer performance,
+            profitability and the relationship between discounts and
+            profit.
+        </p>
+
+    </section>
+
+
+
+    <!-- BUSINESS QUESTIONS -->
+
+    <section class="section">
+
+        <h2>
+            Business Questions
+        </h2>
+
+        <div class="card questions">
+
+            <ul>
+
+                <li>
+                    How do sales change over time?
+                </li>
+
+                <li>
+                    Which product categories generate the most sales?
+                </li>
+
+                <li>
+                    Which categories are most profitable?
+                </li>
+
+                <li>
+                    Which customers generate the highest sales?
+                </li>
+
+                <li>
+                    Does high customer revenue always translate into profit?
+                </li>
+
+                <li>
+                    How does discounting affect profitability?
+                </li>
+
+            </ul>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- DATASET -->
+
+    <section class="section">
+
+        <h2>
+            Dataset
+        </h2>
+
+        <div class="card">
+
+            <p>
+                The dataset contained
+                <strong>10,800 rows and 21 columns</strong>.
+            </p>
+
+            <p>
+                The data included information on orders, customers,
+                product categories, sales, profit, discounts, regions,
+                segments and order dates.
+            </p>
+
+            <p>
+                Before conducting the analysis, I reviewed the dataset
+                structure, checked missing values and removed fully blank
+                records so that the analysis could focus on valid sales data.
+            </p>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- WORKFLOW -->
+
+    <section class="section">
+
+        <h2>
+            How I Analysed the Data
+        </h2>
+
+        <div class="card">
+
+            <div class="workflow">
+
+                <div>
+                    Data Inspection
+                </div>
+
+                <div>
+                    Data Cleaning
+                </div>
+
+                <div>
+                    Exploratory Analysis
+                </div>
+
+                <div>
+                    Time Analysis
+                </div>
+
+                <div>
+                    Category & Customer Analysis
+                </div>
+
+                <div>
+                    Business Insights
+                </div>
+
+            </div>
+
+            <p>
+                I used Pandas for data cleaning, filtering, grouping and
+                aggregation, and used Seaborn and Matplotlib to visualize
+                trends and relationships in the data.
+            </p>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- KEY METRICS -->
+
+    <section class="section">
+
+        <h2>
+            Key Findings
+        </h2>
+
+
+        <div class="metrics">
+
+            <div class="metric">
+
+                <strong>
+                    $118K
+                </strong>
+
+                <span>
+                    Highest monthly sales
+                </span>
+
+            </div>
+
+
+            <div class="metric">
+
+                <strong>
+                    $836K
+                </strong>
+
+                <span>
+                    Technology sales
+                </span>
+
+            </div>
+
+
+            <div class="metric">
+
+                <strong>
+                    17.40%
+                </strong>
+
+                <span>
+                    Technology profit margin
+                </span>
+
+            </div>
+
+
+            <div class="metric">
+
+                <strong>
+                    30%+
+                </strong>
+
+                <span>
+                    Discount level associated with negative average profit
+                </span>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- FINDING 1 -->
+
+        <div class="finding">
+
+            <h3>
+                1. Sales Showed an Overall Upward Trend
+            </h3>
+
+            <p>
+                Monthly analysis showed an overall increase in sales over
+                time. The strongest month was
+                <strong>November 2018</strong>, with approximately
+                <strong>$118,448</strong> in sales.
+            </p>
+
+            <p>
+                This highlights the importance of understanding seasonal
+                sales patterns when evaluating business performance.
+            </p>
+
+        </div>
+
+
+
+        <!-- FINDING 2 -->
+
+        <div class="finding">
+
+            <h3>
+                2. Technology Was the Strongest Category
+            </h3>
+
+            <p>
+                Technology generated the highest sales at approximately
+                <strong>$836K</strong>.
+            </p>
+
+            <p>
+                It also had the highest profit margin at approximately
+                <strong>17.40%</strong>, making it the strongest-performing
+                category in the analysis from both a sales and margin
+                perspective.
+            </p>
+
+        </div>
+
+
+
+        <!-- FINDING 3 -->
+
+        <div class="finding">
+
+            <h3>
+                3. High Sales Did Not Always Mean High Profitability
+            </h3>
+
+            <p>
+                Furniture generated approximately
+                <strong>$742K in sales</strong>, but its profit margin
+                was only around <strong>2.49%</strong>.
+            </p>
+
+            <p>
+                This showed why revenue alone is not enough to evaluate
+                category performance.
+            </p>
+
+        </div>
+
+
+
+        <!-- FINDING 4 -->
+
+        <div class="finding">
+
+            <h3>
+                4. The Highest-Sales Customer Was Not Profitable
+            </h3>
+
+            <p>
+                <strong>Sean Miller</strong> generated approximately
+                <strong>$25,043 in sales</strong>, making him the
+                highest-sales customer in the analysis.
+            </p>
+
+            <p>
+                However, the customer generated approximately
+                <strong>-$1,981 in profit</strong>, resulting in a
+                profit margin of approximately <strong>-7.91%</strong>.
+            </p>
+
+            <p>
+                This demonstrates why customer value should be evaluated
+                using profitability as well as revenue.
+            </p>
+
+        </div>
+
+
+
+        <!-- FINDING 5 -->
+
+        <div class="finding">
+
+            <h3>
+                5. Higher Discounts Were Associated With Lower Profit
+            </h3>
+
+            <p>
+                The discount analysis showed a clear deterioration in
+                average profit at higher discount levels.
+            </p>
+
+            <p>
+                Average profit became negative at approximately
+                <strong>30% discount and above</strong>, with average
+                profit reaching approximately <strong>-$311</strong>
+                at a 50% discount.
+            </p>
+
+            <p>
+                This highlights the importance of considering profitability
+                when evaluating discount strategies.
+            </p>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- WHAT THE PATTERNS SUGGEST -->
+
+    <section class="section">
+
+        <h2>
+            What the Patterns Suggest
+        </h2>
+
+        <div class="card">
+
+            <p>
+                The analysis showed that retail performance looks very
+                different depending on the metric being examined.
+            </p>
+
+            <p>
+                Technology combined strong sales with strong profitability,
+                while Furniture generated significant sales but had a much
+                lower margin.
+            </p>
+
+            <p>
+                At the customer level, the highest-sales customer actually
+                generated a loss. The discount analysis also showed that
+                aggressive discounting can put significant pressure on profit.
+            </p>
+
+            <p>
+                Overall, the EDA reinforced an important business analytics
+                principle:
+                <strong>revenue alone does not tell the whole story.</strong>
+            </p>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- BUSINESS INSIGHTS -->
+
+    <section class="section">
+
+        <h2>
+            Business Takeaways
+        </h2>
+
+        <div class="card">
+
+            <ul>
+
+                <li>
+                    Monitor sales trends and seasonal patterns when planning
+                    inventory and promotions.
+                </li>
+
+                <li>
+                    Evaluate product categories using both sales and
+                    profitability.
+                </li>
+
+                <li>
+                    Consider customer profitability alongside customer revenue.
+                </li>
+
+                <li>
+                    Evaluate discount strategies based on their effect on
+                    profit, not just sales.
+                </li>
+
+                <li>
+                    Use exploratory analysis to identify areas that deserve
+                    deeper investigation.
+                </li>
+
+            </ul>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- WHAT I LEARNED -->
+
+    <section class="section">
+
+        <h2>
+            What I Learned
+        </h2>
+
+        <div class="card">
+
+            <p>
+                This project helped me practise the core EDA workflow —
+                from inspecting and cleaning data to grouping, aggregating,
+                visualizing and interpreting patterns.
+            </p>
+
+            <p>
+                More importantly, it helped me connect technical analysis
+                with business questions and understand how different metrics
+                can reveal very different stories from the same dataset.
+            </p>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- TOOLS -->
+
+    <section class="section">
+
+        <h2>
+            Tools Used
+        </h2>
+
+        <div class="card tools">
+
+            <span class="tool">
+                Python
+            </span>
+
+            <span class="tool">
+                Pandas
+            </span>
+
+            <span class="tool">
+                Seaborn
+            </span>
+
+            <span class="tool">
+                Matplotlib
+            </span>
+
+            <span class="tool">
+                Jupyter Notebook
+            </span>
+
+            <span class="tool">
+                Exploratory Data Analysis
+            </span>
+
+            <span class="tool">
+                Data Visualization
+            </span>
+
+            <span class="tool">
+                Business Analytics
+            </span>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- PROJECT RESOURCES -->
+
+    <section class="section">
+
+        <h2>
+            Project Resources
+        </h2>
+
+        <div class="resources">
+
+
+            <div class="resource-card">
+
+                <h3>
+                    GitHub Repository
+                </h3>
+
+                <p>
+                    Explore the complete EDA notebook and project files.
+                </p>
+
+                <a
+                    href="https://github.com/rahmanparisha775-lang/Datheon_Data_Analytics_-_Power_BI_Internship/blob/main/Superstore_Retail_Sales_EDA.ipynb"
+                    target="_blank"
+                    class="resource-button"
+                >
+                    View Project Code →
+                </a>
+
+            </div>
+
+
+            <div class="resource-card">
+
+                <h3>
+                    Portfolio
+                </h3>
+
+                <p>
+                    Return to the main analytics portfolio and explore
+                    other projects.
+                </p>
+
+                <a
+                    href="./index.html"
+                    class="resource-button"
+                >
+                    Back to Portfolio →
+                </a>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+</main>
+
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <p>
+        © 2026 Parisha Rahman. All rights reserved.
+    </p>
+
+</footer>
+
+
+</body>
+</html>
