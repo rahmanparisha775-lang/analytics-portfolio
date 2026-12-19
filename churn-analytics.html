@@ -7,6 +7,10 @@
     <title>Customer Churn Analytics | Parisha Rahman</title>
 
     <style>
+        * {
+            box-sizing: border-box;
+        }
+
         body {
             font-family: Arial, sans-serif;
             margin: 0;
@@ -18,64 +22,142 @@
         header {
             background: #0f172a;
             color: white;
-            padding: 60px 20px;
+            padding: 75px 20px;
             text-align: center;
         }
 
         header h1 {
-            font-size: 38px;
-            margin-bottom: 10px;
+            font-size: 42px;
+            margin: 0 0 12px;
         }
 
         header p {
             color: #cbd5e1;
-            font-size: 18px;
+            font-size: 19px;
+            margin: 0;
         }
 
         section {
-            max-width: 900px;
+            max-width: 1000px;
             margin: 45px auto;
             padding: 0 20px;
         }
 
         h2 {
             color: #0f172a;
-            margin-top: 40px;
+            margin-top: 45px;
+            font-size: 28px;
         }
 
         .card {
             background: white;
-            padding: 25px;
+            padding: 28px;
             margin: 20px 0;
+            border-radius: 14px;
+            box-shadow: 0 3px 14px rgba(0,0,0,0.07);
+        }
+
+        .back {
+            display: inline-block;
+            margin-bottom: 15px;
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .metrics {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        .metric {
+            background: white;
+            padding: 22px;
+            text-align: center;
             border-radius: 12px;
-            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+            box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+        }
+
+        .metric strong {
+            display: block;
+            font-size: 30px;
+            color: #2563eb;
+            margin-bottom: 5px;
+        }
+
+        .metric span {
+            font-size: 14px;
+            color: #64748b;
         }
 
         .tools span {
             display: inline-block;
             background: #e2e8f0;
-            padding: 7px 12px;
+            padding: 7px 13px;
             margin: 5px;
             border-radius: 20px;
             font-size: 14px;
         }
 
         .finding {
-            background: #f1f5f9;
-            padding: 18px;
-            margin: 12px 0;
+            background: #f8fafc;
+            padding: 20px;
+            margin: 14px 0;
             border-left: 4px solid #2563eb;
+            border-radius: 6px;
         }
 
-        a {
-            color: #2563eb;
-            text-decoration: none;
+        .finding strong {
+            color: #0f172a;
+        }
+
+        .dashboard {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 14px;
+            box-shadow: 0 3px 14px rgba(0,0,0,0.07);
+        }
+
+        .dashboard img {
+            display: block;
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .workflow {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .workflow div {
+            background: #f8fafc;
+            padding: 16px;
+            text-align: center;
+            border-radius: 8px;
+            font-size: 14px;
             font-weight: bold;
         }
 
-        .back {
+        .button {
             display: inline-block;
-            margin-top: 25px;
+            background: #2563eb;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 8px;
+        }
+
+        .button:hover {
+            background: #1d4ed8;
         }
 
         footer {
@@ -85,6 +167,20 @@
             padding: 30px;
             margin-top: 60px;
         }
+
+        @media (max-width: 700px) {
+            header h1 {
+                font-size: 32px;
+            }
+
+            .metrics {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .workflow {
+                grid-template-columns: 1fr;
+            }
+        }
     </style>
 </head>
 
@@ -92,7 +188,7 @@
 
 <header>
     <h1>Customer Cohort Churn Analytics</h1>
-    <p>Understanding customer churn using Python and Power BI</p>
+    <p>Understanding customer retention patterns using Python, Pandas & Power BI</p>
 </header>
 
 <section>
@@ -100,78 +196,173 @@
     <a class="back" href="index.html">← Back to Portfolio</a>
 
     <div class="card">
-
         <h2>Project Overview</h2>
 
         <p>
             Customer churn is an important business problem because losing
             existing customers can affect revenue and long-term growth.
-            This project analyzes customer behavior to identify patterns
-            associated with churn and potential areas for retention efforts.
+            In this project, I explored customer-level telecom data to
+            understand which customer groups were more likely to churn and
+            what those patterns could mean for customer retention.
         </p>
 
+        <p>
+            The project combines Python and Pandas for data preparation and
+            exploratory analysis with Power BI for dashboard development
+            and business-focused visualization.
+        </p>
     </div>
 
-    <h2>Business Questions</h2>
+    <h2>The Business Questions</h2>
+
+    <div class="card">
+        <ul>
+            <li>What is the overall customer churn rate?</li>
+            <li>Does customer tenure relate to churn?</li>
+            <li>How does churn differ by contract type?</li>
+            <li>Which payment methods are associated with higher churn?</li>
+            <li>Are there particular service combinations associated with higher risk?</li>
+            <li>What could these patterns mean for customer retention?</li>
+        </ul>
+    </div>
+
+    <h2>The Dataset</h2>
+
+    <div class="card">
+        <p>
+            I started with a customer-level telecommunications dataset
+            containing <strong>7,043 customer records and 21 columns</strong>.
+            The data included demographic information, services used,
+            contract details, payment methods, billing information,
+            tenure, and a churn indicator.
+        </p>
+
+        <p>
+            Each row represented an individual customer, allowing churn
+            patterns to be compared across different customer segments.
+        </p>
+    </div>
+
+    <h2>How I Analysed the Data</h2>
 
     <div class="card">
 
-        <ul>
-            <li>What is the overall customer churn rate?</li>
-            <li>How does churn vary across customer tenure?</li>
-            <li>Which payment methods are associated with higher churn?</li>
-            <li>Which customer groups appear most vulnerable to churn?</li>
-            <li>How can the findings support customer retention decisions?</li>
-        </ul>
+        <p>
+            I followed a simple analytics workflow:
+        </p>
 
-    </div>
+        <div class="workflow">
+            <div>Raw Data</div>
+            <div>Data Preparation</div>
+            <div>Exploratory Analysis</div>
+            <div>Churn Segmentation</div>
+            <div>Power BI Dashboard</div>
+            <div>Business Insights</div>
+        </div>
 
-    <h2>Tools Used</h2>
+        <p>
+            I first reviewed the dataset structure, data types, and missing
+            values before preparing the relevant fields for analysis.
+            Using Python and Pandas, I then calculated and compared churn
+            rates across different customer groups.
+        </p>
 
-    <div class="card tools">
-
-        <span>Python</span>
-        <span>Pandas</span>
-        <span>Data Analysis</span>
-        <span>Power BI</span>
-        <span>Data Visualization</span>
-
+        <p>
+            After identifying the strongest patterns, I used visualizations
+            to make the differences easier to interpret and then brought
+            the analysis into Power BI to create an interactive dashboard.
+        </p>
     </div>
 
     <h2>Key Findings</h2>
 
-    <div class="finding">
-        <strong>Overall Churn Rate:</strong>
-        26.54%
+    <div class="metrics">
+
+        <div class="metric">
+            <strong>26.54%</strong>
+            <span>Overall Churn Rate</span>
+        </div>
+
+        <div class="metric">
+            <strong>47.44%</strong>
+            <span>0–12 Month Churn</span>
+        </div>
+
+        <div class="metric">
+            <strong>42.71%</strong>
+            <span>Month-to-Month Churn</span>
+        </div>
+
+        <div class="metric">
+            <strong>2.83%</strong>
+            <span>Two-Year Contract Churn</span>
+        </div>
+
     </div>
 
     <div class="finding">
-        Customers in shorter tenure groups showed substantially higher
-        churn compared with longer-tenure customers.
+        <strong>Newer customers showed the highest churn.</strong>
+        Customers in the 0–12 month tenure group had a churn rate of
+        <strong>47.44%</strong>, highlighting early customer retention as
+        an important area of focus.
     </div>
 
     <div class="finding">
-        Month-to-month customers showed significantly higher churn than
-        customers with longer-term contracts.
+        <strong>Contract type showed a major difference.</strong>
+        Month-to-month customers had <strong>42.71%</strong> churn,
+        compared with only <strong>2.83%</strong> among customers on
+        two-year contracts.
     </div>
 
     <div class="finding">
-        Electronic check customers showed the highest churn rate among
-        the payment methods analyzed.
+        <strong>Tech Support was associated with an important pattern.</strong>
+        Fiber Optic customers without Tech Support showed
+        <strong>49.37%</strong> churn, suggesting that service experience
+        and support may be relevant factors for retention.
+    </div>
+
+    <div class="finding">
+        <strong>Payment method also showed differences.</strong>
+        Electronic check customers had the highest churn among the
+        payment methods analysed.
     </div>
 
     <h2>Power BI Dashboard</h2>
 
+    <div class="dashboard">
+
+        <p>
+            I created the Power BI dashboard to bring the analysis together
+            and make the churn patterns easier to explore.
+        </p>
+
+        <img src="assets/customer-churn-dashboard.png"
+             alt="Customer Cohort and Churn Analytics Power BI Dashboard">
+
+    </div>
+
+    <h2>What the Patterns Suggest</h2>
+
     <div class="card">
 
         <p>
-            The Power BI dashboard was created to provide an interactive
-            view of customer churn patterns and allow business users to
-            explore the results across different customer characteristics.
+            The analysis showed that churn is not evenly distributed across
+            customers. Newer customers and month-to-month customers were
+            substantially more likely to leave than longer-tenure and
+            longer-contract customers.
         </p>
 
         <p>
-            <em>Dashboard screenshot will be added here.</em>
+            From a business perspective, this suggests that retention efforts
+            could be particularly valuable during the early stages of the
+            customer relationship and among customers who have not yet moved
+            to longer-term contracts.
+        </p>
+
+        <p>
+            The Tech Support pattern also suggests that customer service
+            and support experience may be worth investigating further when
+            designing retention strategies.
         </p>
 
     </div>
@@ -184,7 +375,8 @@
             <li>Focus retention efforts on high-risk early-tenure customers.</li>
             <li>Investigate the reasons behind high month-to-month churn.</li>
             <li>Explore targeted retention campaigns for high-risk payment segments.</li>
-            <li>Use customer tenure and behavioral indicators to prioritize retention efforts.</li>
+            <li>Evaluate whether additional support could improve retention among high-risk service segments.</li>
+            <li>Use customer tenure and contract information to prioritize retention efforts.</li>
         </ul>
 
     </div>
@@ -196,11 +388,27 @@
         <p>
             This project helped me practice the complete analytics workflow,
             from data preparation and exploratory analysis to visualization
-            and business interpretation. It also reinforced the importance
-            of translating analytical findings into actionable business
-            recommendations.
+            and business interpretation.
         </p>
 
+        <p>
+            More importantly, it reinforced that the goal of analytics is
+            not simply to calculate metrics, but to identify patterns and
+            translate them into questions and actions that could support
+            better business decisions.
+        </p>
+
+    </div>
+
+    <h2>Tools Used</h2>
+
+    <div class="card tools">
+        <span>Python</span>
+        <span>Pandas</span>
+        <span>Power BI</span>
+        <span>Data Visualization</span>
+        <span>Exploratory Data Analysis</span>
+        <span>Business Analytics</span>
     </div>
 
     <h2>Project Resources</h2>
@@ -208,11 +416,15 @@
     <div class="card">
 
         <p>
-            <a href="https://github.com/rahmanparisha775-lang/Datheon_Data_Analytics_-_Power_BI_Internship"
-               target="_blank">
-                View Project Repository on GitHub →
-            </a>
+            The analysis notebook and project files are available in the
+            separate GitHub repository.
         </p>
+
+        <a class="button"
+           href="https://github.com/rahmanparisha775-lang/Datheon_Data_Analytics_-_Power_BI_Internship"
+           target="_blank">
+            View Project Code on GitHub →
+        </a>
 
     </div>
 
